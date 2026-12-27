@@ -225,19 +225,19 @@ export function validateContextInitParams(
 export function createDefaultContextInitParams(): ContextInitParams {
   return {
     version: CURRENT_CONTEXT_INIT_PARAMS_VERSION,
-    n_ctx: 2048,
+    n_ctx: Platform.OS === 'android' ? 4096 : 2048,
     n_batch: 512,
     n_ubatch: 512,
     n_threads: 4,
-    cache_type_k: 'f16',
-    cache_type_v: 'f16',
+    cache_type_k: Platform.OS === 'android' ? 'q8_0' : 'f16',
+    cache_type_v: Platform.OS === 'android' ? 'q8_0' : 'f16',
     n_gpu_layers: 99, // All layers
     use_mlock: false,
     use_mmap: Platform.OS === 'android' ? 'false' : 'true',
 
     // New v2.0 parameters
     devices: undefined, // Auto-select
-    flash_attn_type: Platform.OS === 'ios' ? 'auto' : 'off',
+    flash_attn_type: 'auto',
     kv_unified: true, // CRITICAL: saves ~7GB memory
     n_parallel: 1, // App only uses blocking completion()
 

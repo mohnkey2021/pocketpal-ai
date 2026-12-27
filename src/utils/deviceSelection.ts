@@ -138,7 +138,7 @@ export async function getDeviceOptions(): Promise<DeviceOption[]> {
     description: 'CPU only (Slowest, but works with all models)',
     devices: ['CPU'],
     n_gpu_layers: 0,
-    default_flash_attn_type: 'off',
+    default_flash_attn_type: 'auto',
     valid_flash_attn_types: ['auto', 'on', 'off'], // CPU supports all
     tag: 'Recommended', // CPU is the recommended/default option for reliability
     platform: 'android',
